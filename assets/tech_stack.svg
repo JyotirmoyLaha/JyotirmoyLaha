@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 372" width="850" height="372" role="img" aria-label="Technical stack. Languages: Python, JavaScript, TypeScript, C, Kotlin, SQL, HTML5, CSS3. Frontend &amp; mobile: React, React Native, Expo, Vite, Tailwind CSS, Three.js. Backend &amp; data: FastAPI, Flask, Node.js, Express.js, Firebase, PostgreSQL, MySQL, REST APIs. AI / ML: Groq, Hugging Face, pdfplumber. Security &amp; PQC: Post-quantum crypto, Utimaco HSM, PKCS#11, AES-256-GCM, X25519, Ed25519, SSL pinning, Play Integrity, App Attest. Tools &amp; deploy: Git, GitHub, Postman, Render, Netlify.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 372" width="850" height="372" role="img" aria-label="Technical stack. Languages: Python, JavaScript, TypeScript, C, Kotlin, SQL, HTML5, CSS3. Frontend &amp; mobile: React, Jetpack Compose, React Native, Expo, Vite, Tailwind CSS, Three.js. Backend &amp; data: FastAPI, Flask, Node.js, Express.js, Firebase, PostgreSQL, MySQL, REST APIs. AI / ML: Groq, Hugging Face, pdfplumber. Security &amp; PQC: Post-quantum crypto, Utimaco HSM, PKCS#11, AES-256-GCM, X25519, Ed25519, SSL pinning, Play Integrity, App Attest. Tools &amp; deploy: Git, GitHub, Postman, Render, Netlify.">
   <style>
     @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+    @keyframes wave { 0% { opacity: 0; } 6% { opacity: 1; } 22%, 100% { opacity: 0; } }
     .r { animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .w { opacity: 0; animation: wave 5.5s linear infinite; }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
     }
@@ -10,102 +12,144 @@
     
     <text x="2" y="32.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Languages</text>
     <rect x="200.5" y="14.5" width="62" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.00s" x="200.5" y="14.5" width="62" height="27" rx="7" fill="#8B5CF6" fill-opacity="0.14" stroke="#8B5CF6"/>
     <text x="231.5" y="32.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Python</text>
     <rect x="271.5" y="14.5" width="88" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.15s" x="271.5" y="14.5" width="88" height="27" rx="7" fill="#8B5CF6" fill-opacity="0.14" stroke="#8B5CF6"/>
     <text x="315.5" y="32.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">JavaScript</text>
     <rect x="368.5" y="14.5" width="88" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.36s" x="368.5" y="14.5" width="88" height="27" rx="7" fill="#8B5CF6" fill-opacity="0.14" stroke="#8B5CF6"/>
     <text x="412.5" y="32.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">TypeScript</text>
     <rect x="465.5" y="14.5" width="30" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.57s" x="465.5" y="14.5" width="30" height="27" rx="7" fill="#8B5CF6" fill-opacity="0.14" stroke="#8B5CF6"/>
     <text x="480.5" y="32.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">C</text>
     <rect x="504.5" y="14.5" width="62" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.66s" x="504.5" y="14.5" width="62" height="27" rx="7" fill="#8B5CF6" fill-opacity="0.14" stroke="#8B5CF6"/>
     <text x="535.5" y="32.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Kotlin</text>
     <rect x="575.5" y="14.5" width="43" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.81s" x="575.5" y="14.5" width="43" height="27" rx="7" fill="#8B5CF6" fill-opacity="0.14" stroke="#8B5CF6"/>
     <text x="597" y="32.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">SQL</text>
     <rect x="627.5" y="14.5" width="56" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.92s" x="627.5" y="14.5" width="56" height="27" rx="7" fill="#8B5CF6" fill-opacity="0.14" stroke="#8B5CF6"/>
     <text x="655.5" y="32.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">HTML5</text>
     <rect x="692.5" y="14.5" width="49" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.06s" x="692.5" y="14.5" width="49" height="27" rx="7" fill="#8B5CF6" fill-opacity="0.14" stroke="#8B5CF6"/>
     <text x="717" y="32.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">CSS3</text>
   </g>
   <g class="r" style="animation-delay: 0.06s">
     <rect x="0" y="56" width="850" height="1" fill="#30363d"/>
     <text x="2" y="88.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Frontend &amp; mobile</text>
     <rect x="200.5" y="70.5" width="56" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.22s" x="200.5" y="70.5" width="56" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
     <text x="228.5" y="88.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">React</text>
-    <rect x="265.5" y="70.5" width="101" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
-    <text x="316" y="88.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">React Native</text>
-    <rect x="375.5" y="70.5" width="49" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
-    <text x="400" y="88.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Expo</text>
-    <rect x="433.5" y="70.5" width="49" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
-    <text x="458" y="88.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Vite</text>
-    <rect x="491.5" y="70.5" width="101" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
-    <text x="542" y="88.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Tailwind CSS</text>
-    <rect x="601.5" y="70.5" width="75" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
-    <text x="639" y="88.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Three.js</text>
+    <rect x="265.5" y="70.5" width="121" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.36s" x="265.5" y="70.5" width="121" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
+    <text x="326" y="88.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Jetpack Compose</text>
+    <rect x="395.5" y="70.5" width="101" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.64s" x="395.5" y="70.5" width="101" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
+    <text x="446" y="88.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">React Native</text>
+    <rect x="505.5" y="70.5" width="49" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.87s" x="505.5" y="70.5" width="49" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
+    <text x="530" y="88.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Expo</text>
+    <rect x="563.5" y="70.5" width="49" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.00s" x="563.5" y="70.5" width="49" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
+    <text x="588" y="88.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Vite</text>
+    <rect x="621.5" y="70.5" width="101" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.12s" x="621.5" y="70.5" width="101" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
+    <text x="672" y="88.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Tailwind CSS</text>
+    <rect x="731.5" y="70.5" width="75" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.36s" x="731.5" y="70.5" width="75" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
+    <text x="769" y="88.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Three.js</text>
   </g>
   <g class="r" style="animation-delay: 0.12s">
     <rect x="0" y="112" width="850" height="1" fill="#30363d"/>
     <text x="2" y="144.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Backend &amp; data</text>
     <rect x="200.5" y="126.5" width="69" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.43s" x="200.5" y="126.5" width="69" height="27" rx="7" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee"/>
     <text x="235" y="144.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">FastAPI</text>
     <rect x="278.5" y="126.5" width="56" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.60s" x="278.5" y="126.5" width="56" height="27" rx="7" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee"/>
     <text x="306.5" y="144.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Flask</text>
     <rect x="343.5" y="126.5" width="69" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.74s" x="343.5" y="126.5" width="69" height="27" rx="7" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee"/>
     <text x="378" y="144.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Node.js</text>
     <rect x="421.5" y="126.5" width="88" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.91s" x="421.5" y="126.5" width="88" height="27" rx="7" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee"/>
     <text x="465.5" y="144.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Express.js</text>
     <rect x="518.5" y="126.5" width="75" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.12s" x="518.5" y="126.5" width="75" height="27" rx="7" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee"/>
     <text x="556" y="144.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Firebase</text>
     <rect x="602.5" y="126.5" width="88" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.30s" x="602.5" y="126.5" width="88" height="27" rx="7" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee"/>
     <text x="646.5" y="144.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">PostgreSQL</text>
     <rect x="699.5" y="126.5" width="56" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.51s" x="699.5" y="126.5" width="56" height="27" rx="7" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee"/>
     <text x="727.5" y="144.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">MySQL</text>
     <rect x="764.5" y="126.5" width="82" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.65s" x="764.5" y="126.5" width="82" height="27" rx="7" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee"/>
     <text x="805.5" y="144.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">REST APIs</text>
   </g>
   <g class="r" style="animation-delay: 0.18s">
     <rect x="0" y="168" width="850" height="1" fill="#30363d"/>
     <text x="2" y="200.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3">AI / ML</text>
     <rect x="200.5" y="182.5" width="49" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.65s" x="200.5" y="182.5" width="49" height="27" rx="7" fill="#8B5CF6" fill-opacity="0.14" stroke="#8B5CF6"/>
     <text x="225" y="200.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Groq</text>
     <rect x="258.5" y="182.5" width="101" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.77s" x="258.5" y="182.5" width="101" height="27" rx="7" fill="#8B5CF6" fill-opacity="0.14" stroke="#8B5CF6"/>
     <text x="309" y="200.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Hugging Face</text>
     <rect x="368.5" y="182.5" width="88" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.01s" x="368.5" y="182.5" width="88" height="27" rx="7" fill="#8B5CF6" fill-opacity="0.14" stroke="#8B5CF6"/>
     <text x="412.5" y="200.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">pdfplumber</text>
   </g>
   <g class="r" style="animation-delay: 0.24s">
     <rect x="0" y="224" width="850" height="1" fill="#30363d"/>
     <text x="2" y="256.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Security &amp; PQC</text>
     <rect x="200.5" y="238.5" width="147" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 0.86s" x="200.5" y="238.5" width="147" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
     <text x="274" y="256.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Post-quantum crypto</text>
     <rect x="356.5" y="238.5" width="95" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.20s" x="356.5" y="238.5" width="95" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
     <text x="404" y="256.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Utimaco HSM</text>
     <rect x="460.5" y="238.5" width="69" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.42s" x="460.5" y="238.5" width="69" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
     <text x="495" y="256.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">PKCS#11</text>
     <rect x="538.5" y="238.5" width="95" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.59s" x="538.5" y="238.5" width="95" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
     <text x="586" y="256.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">AES-256-GCM</text>
     <rect x="642.5" y="238.5" width="62" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.82s" x="642.5" y="238.5" width="62" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
     <text x="673.5" y="256.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">X25519</text>
     <rect x="713.5" y="238.5" width="69" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.97s" x="713.5" y="238.5" width="69" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
     <text x="748" y="256.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Ed25519</text>
     <rect x="200.5" y="274.5" width="95" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.00s" x="200.5" y="274.5" width="95" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
     <text x="248" y="292.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">SSL pinning</text>
     <rect x="304.5" y="274.5" width="114" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.22s" x="304.5" y="274.5" width="114" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
     <text x="361.5" y="292.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Play Integrity</text>
     <rect x="427.5" y="274.5" width="88" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.49s" x="427.5" y="274.5" width="88" height="27" rx="7" fill="#3B82F6" fill-opacity="0.14" stroke="#3B82F6"/>
     <text x="471.5" y="292.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">App Attest</text>
   </g>
   <g class="r" style="animation-delay: 0.30s">
     <rect x="0" y="316" width="850" height="1" fill="#30363d"/>
     <text x="2" y="348.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e6edf3">Tools &amp; deploy</text>
     <rect x="200.5" y="330.5" width="43" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.22s" x="200.5" y="330.5" width="43" height="27" rx="7" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee"/>
     <text x="222" y="348.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Git</text>
     <rect x="252.5" y="330.5" width="62" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.33s" x="252.5" y="330.5" width="62" height="27" rx="7" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee"/>
     <text x="283.5" y="348.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">GitHub</text>
     <rect x="323.5" y="330.5" width="69" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.48s" x="323.5" y="330.5" width="69" height="27" rx="7" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee"/>
     <text x="358" y="348.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Postman</text>
     <rect x="401.5" y="330.5" width="62" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.65s" x="401.5" y="330.5" width="62" height="27" rx="7" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee"/>
     <text x="432.5" y="348.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Render</text>
     <rect x="472.5" y="330.5" width="69" height="27" rx="7" fill="#161b22" stroke="#30363d"/>
+    <rect class="w" style="animation-delay: 1.80s" x="472.5" y="330.5" width="69" height="27" rx="7" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee"/>
     <text x="507" y="348.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#c9d1d9">Netlify</text>
   </g>
 </svg>

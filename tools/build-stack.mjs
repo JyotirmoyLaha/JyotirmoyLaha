@@ -14,7 +14,7 @@ const OUT = join(ROOT, 'assets', 'tech_stack.svg');
 
 const STACK = [
   ['Languages', ['Python', 'JavaScript', 'TypeScript', 'C', 'Kotlin', 'SQL', 'HTML5', 'CSS3']],
-  ['Frontend & mobile', ['React', 'React Native', 'Expo', 'Vite', 'Tailwind CSS', 'Three.js']],
+  ['Frontend & mobile', ['React', 'Jetpack Compose', 'React Native', 'Expo', 'Vite', 'Tailwind CSS', 'Three.js']],
   ['Backend & data', ['FastAPI', 'Flask', 'Node.js', 'Express.js', 'Firebase', 'PostgreSQL', 'MySQL', 'REST APIs']],
   ['AI / ML', ['Groq', 'Hugging Face', 'pdfplumber']],
   ['Security & PQC', ['Post-quantum crypto', 'Utimaco HSM', 'PKCS#11', 'AES-256-GCM', 'X25519', 'Ed25519', 'SSL pinning', 'Play Integrity', 'App Attest']],
@@ -28,6 +28,8 @@ const CHIP_H = 28;
 const GAP = 8;
 const LINE = CHIP_H + GAP;
 const PAD_Y = 14;
+const WAVE = [C.violet, C.blue, C.cyan];
+const WAVE_T = 5.5; // one highlight wave sweeps the grid per cycle
 
 function build() {
   let y = 0;
@@ -46,6 +48,7 @@ function build() {
       const cy = y + PAD_Y + line * LINE;
       chips.push(
         `    <rect x="${x + 0.5}" y="${cy + 0.5}" width="${w - 1}" height="${CHIP_H - 1}" rx="7" fill="${C.elev}" stroke="${C.border}"/>
+    <rect class="w" style="animation-delay: ${(((x - CHIP_X) / (RIGHT - CHIP_X)) * 1.4 + (y + line * LINE) / 260).toFixed(2)}s" x="${x + 0.5}" y="${cy + 0.5}" width="${w - 1}" height="${CHIP_H - 1}" rx="7" fill="${WAVE[r % WAVE.length]}" fill-opacity="0.14" stroke="${WAVE[r % WAVE.length]}"/>
     <text x="${x + w / 2}" y="${cy + 18.5}" text-anchor="middle" font-family="${SANS}" font-size="13" fill="${C.mid}">${esc(item)}</text>`
       );
       x += w + GAP;
@@ -61,7 +64,9 @@ ${chips.join('\n')}
 
   const css = `
     @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
-    .r { animation: rise 0.6s ${EASE_OUT} both; }`;
+    @keyframes wave { 0% { opacity: 0; } 6% { opacity: 1; } 22%, 100% { opacity: 0; } }
+    .r { animation: rise 0.6s ${EASE_OUT} both; }
+    .w { opacity: 0; animation: wave ${WAVE_T}s linear infinite; }`;
 
   return svg({
     h: y,

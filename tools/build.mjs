@@ -7,7 +7,7 @@
  *
  *   GITHUB_TOKEN=$(gh auth token) node tools/build-activity.mjs
  */
-for (const step of ['build-hero', 'build-cards', 'build-flows', 'build-stack', 'build-light']) {
+for (const step of ['build-hero', 'build-cards', 'build-flows', 'build-stack', 'build-footer', 'build-light']) {
   console.log(`\n${step}`);
   await import(`./${step}.mjs`);
 }

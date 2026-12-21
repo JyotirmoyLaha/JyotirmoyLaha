@@ -45,15 +45,28 @@ function card(p) {
     .t2 { animation-delay: 0.08s; }
     .t3 { animation-delay: 0.16s; }
     .art { animation: fade 0.9s ${EASE_OUT} 0.2s both; }
+    @keyframes beam { to { stroke-dashoffset: -100; } }
+    @keyframes sheen { 0% { transform: translateX(0); } 30%, 100% { transform: translateX(${COL + 220}px); } }
+    .beam { animation: beam 6s linear infinite; }
+    .sh { animation: sheen 6s ${EASE_LOOP} 0.6s infinite; }
     ${p.css}`;
 
   const defs = `    <radialGradient id="${uid}-wash" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="${p.accent}" stop-opacity="0.2"/>
       <stop offset="100%" stop-color="${p.accent}" stop-opacity="0"/>
-    </radialGradient>`;
+    </radialGradient>
+    <linearGradient id="${uid}-sg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="0.5" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <mask id="${uid}-sm" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}">
+      <g class="sh"><rect x="-160" y="20" width="120" height="44" transform="skewX(-18)" fill="url(#${uid}-sg)"/></g>
+    </mask>`;
 
   const body = `  <g class="t">
     <text x="${X}" y="50" font-family="${SANS}" font-size="24" font-weight="700" letter-spacing="-0.4" fill="${C.hi}">${esc(p.name)}</text>
+    <text x="${X}" y="50" font-family="${SANS}" font-size="24" font-weight="700" letter-spacing="-0.4" fill="${p.accent}" mask="url(#${uid}-sm)">${esc(p.name)}</text>
     <text x="${COL}" y="49" text-anchor="end" font-family="${SANS}" font-size="13" fill="${C.lo}">${esc(p.kind)}</text>
   </g>
   <g class="t t2">
@@ -68,6 +81,8 @@ function card(p) {
   <!-- artwork panel -->
   <g class="art">
     <rect x="${PANEL.x + 0.5}" y="${PANEL.y + 0.5}" width="${PANEL.w - 1}" height="${PANEL.h - 1}" rx="14" fill="${C.elev}" stroke="${C.border}"/>
+    <rect class="beam" x="${PANEL.x + 0.5}" y="${PANEL.y + 0.5}" width="${PANEL.w - 1}" height="${PANEL.h - 1}" rx="14" fill="none" stroke="${p.accent}" stroke-opacity="0.25" stroke-width="4" pathLength="100" stroke-dasharray="16 84" stroke-linecap="round"/>
+    <rect class="beam" x="${PANEL.x + 0.5}" y="${PANEL.y + 0.5}" width="${PANEL.w - 1}" height="${PANEL.h - 1}" rx="14" fill="none" stroke="${p.accent}" stroke-width="1.5" pathLength="100" stroke-dasharray="16 84" stroke-linecap="round"/>
     <ellipse cx="${PANEL.x + PANEL.w / 2}" cy="${PANEL.y + PANEL.h / 2}" rx="100" ry="76" fill="url(#${uid}-wash)"/>
 ${p.art}
   </g>`;
@@ -236,6 +251,64 @@ const artPortfolio = {
     </g>`,
 };
 
+const artPhatak = {
+  css: `
+    @keyframes arm { 0%, 44% { transform: rotate(0deg); } 54%, 86% { transform: rotate(-56deg); } 96%, 100% { transform: rotate(0deg); } }
+    @keyframes pass { 0%, 4% { transform: translateX(0); } 40%, 100% { transform: translateX(390px); } }
+    @keyframes shut { 0%, 49.9% { opacity: 1; } 50%, 85.9% { opacity: 0; } 86%, 100% { opacity: 1; } }
+    @keyframes free { 0%, 49.9% { opacity: 0; } 50%, 85.9% { opacity: 1; } 86%, 100% { opacity: 0; } }
+    .arm { transform-box: fill-box; transform-origin: 0% 50%; animation: arm 8s ${EASE_LOOP} infinite; }
+    .tr { animation: pass 8s linear infinite; }
+    .shut { animation: shut 8s linear infinite; }
+    .free { opacity: 0; animation: free 8s linear infinite; }`,
+  art: `    <defs>
+      <clipPath id="ph-clip"><rect x="616" y="22" width="224" height="152" rx="10"/></clipPath>
+    </defs>
+    <g transform="translate(628, 30)">
+      <g clip-path="url(#ph-clip)" transform="translate(-628, -30)">
+        <g transform="translate(628, 30)">
+          <!-- track -->
+          <g fill="${C.border}">
+${Array.from({ length: 15 }, (_, i) => `            <rect x="${i * 14 + 2}" y="104" width="6" height="16" rx="1"/>`).join('\n')}
+          </g>
+          <rect x="-12" y="107" width="224" height="2.5" fill="${C.lo}"/>
+          <rect x="-12" y="115" width="224" height="2.5" fill="${C.lo}"/>
+          <!-- train, parked off-panel until its pass -->
+          <g class="tr">
+            <g transform="translate(-150, 4)">
+              <path d="M0,70 a8,8 0 0 1 8,-8 h96 q14,0 18,14 l4,18 a6,6 0 0 1 -6,8 h-112 a8,8 0 0 1 -8,-8 z" fill="${C.blue}"/>
+              <g fill="${C.bg}" opacity="0.85">
+                <rect x="10" y="70" width="16" height="11" rx="2"/>
+                <rect x="32" y="70" width="16" height="11" rx="2"/>
+                <rect x="54" y="70" width="16" height="11" rx="2"/>
+                <rect x="76" y="70" width="16" height="11" rx="2"/>
+                <path d="M100,70 h10 q6,0 8,6 l1,5 h-19 z"/>
+              </g>
+              <rect x="0" y="92" width="122" height="3" fill="#fbbf24"/>
+            </g>
+          </g>
+      <!-- gate post, lamps, barrier -->
+      <rect x="10" y="72" width="10" height="52" rx="2" fill="${C.lo}"/>
+      <rect x="4" y="44" width="22" height="30" rx="5" fill="${C.bg}" stroke="${C.border}"/>
+      <circle class="shut" cx="15" cy="53" r="5" fill="#ef4444"/>
+      <circle class="free" cx="15" cy="65" r="5" fill="#3fb950"/>
+      <g class="arm">
+        <rect x="15" y="84" width="170" height="8" rx="4" fill="#ef4444"/>
+        <g fill="#ffffff">
+${[0, 1, 2, 3, 4].map((i) => `          <path d="M${38 + i * 32},84 h12 l-6,8 h-12 z"/>`).join('\n')}
+        </g>
+      </g>
+      <circle cx="15" cy="88" r="5" fill="${C.mid}"/>
+        </g>
+      </g>
+      <!-- status -->
+      <g font-family="${SANS}" font-size="12" font-weight="700" letter-spacing="0.6" text-anchor="end">
+        <text class="shut" x="196" y="14" fill="#ef4444">CLOSED</text>
+        <text class="free" x="196" y="14" fill="#3fb950">OPEN</text>
+      </g>
+    </g>`,
+};
+
 /* ─────────────── project data ─────────────── */
 
 /**
@@ -246,6 +319,23 @@ const artPortfolio = {
  * Node/Mongo).
  */
 const projects = [
+  {
+    id: 'ph',
+    file: 'project_phatak.svg',
+    name: 'Phatak Live',
+    kind: 'Android app',
+    accent: '#fbbf24',
+    aria:
+      'Android app showing live open or closed status for any railway gate (phatak) in India: ' +
+      'closing and reopening times, the train causing it and live delays, in English, Hindi ' +
+      'and Bengali. Kotlin, Jetpack Compose, Material 3, Coroutines, OkHttp.',
+    desc: [
+      'Live open/closed status for any railway gate in India, with the',
+      'reopening time, the train behind it and live delays. EN, HI, BN.',
+    ],
+    tech: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Coroutines', 'OkHttp'],
+    ...artPhatak,
+  },
   {
     id: 'sv',
     file: 'project_studyverse.svg',

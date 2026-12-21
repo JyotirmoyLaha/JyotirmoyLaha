@@ -21,7 +21,8 @@ const NODE_W = 190;
 const NODE_H = 84;
 const NODE_Y = 14;
 const XS = [2, 221, 440, 659]; // 4 columns, 29px gutters, right edge 849
-const TRAVEL = 2.4; // seconds for one packet to cross one connector
+const STEP_T = 0.8; // seconds per hop; one cycle lights all four nodes in turn
+const CYCLE = STEP_T * 4;
 
 function node(step, i, accent) {
   const x = XS[i];
@@ -31,6 +32,7 @@ function node(step, i, accent) {
   }
   return `  <g class="n" style="animation-delay: ${(i * 0.07).toFixed(2)}s">
     <rect x="${x + 0.5}" y="${NODE_Y + 0.5}" width="${NODE_W - 1}" height="${NODE_H - 1}" rx="10" fill="${C.elev}" stroke="${C.border}"/>
+    <rect class="lit" style="animation-delay: ${(i * STEP_T).toFixed(2)}s" x="${x + 0.5}" y="${NODE_Y + 0.5}" width="${NODE_W - 1}" height="${NODE_H - 1}" rx="10" fill="none" stroke="${accent}" stroke-width="1.5"/>
     <text x="${x + 14}" y="${NODE_Y + 26}" font-family="${MONO}" font-size="11" font-weight="600" fill="${accent}">${i + 1}</text>
     <text x="${x + 30}" y="${NODE_Y + 26}" font-family="${SANS}" font-size="13" font-weight="600" fill="${C.hi}">${esc(step.title)}</text>
     <text x="${x + 14}" y="${NODE_Y + 50}" font-family="${SANS}" font-size="11.5" fill="${C.lo}">${esc(step.lines[0])}</text>
@@ -44,16 +46,18 @@ function connector(i, accent) {
   const x2 = XS[i + 1];
   const y = NODE_Y + NODE_H / 2;
   return `  <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${C.border}" stroke-width="1"/>
-  <circle class="pk" style="animation-delay: ${(i * TRAVEL / 3).toFixed(2)}s" cx="${x1 + 3}" cy="${y}" r="2.5" fill="${accent}"/>`;
+  <circle class="pk" style="animation-delay: ${(i * STEP_T).toFixed(2)}s" cx="${x1 + 3}" cy="${y}" r="2.5" fill="${accent}"/>`;
 }
 
 function flow(p) {
   const span = XS[1] - XS[0] - NODE_W - 6;
   const css = `
     @keyframes fade { from { opacity: 0; } }
-    @keyframes hop { 0% { opacity: 0; transform: translateX(0); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(${span}px); } }
+    @keyframes hop { 0% { opacity: 0; transform: translateX(0); } 3%, 22% { opacity: 1; } 25%, 100% { opacity: 0; transform: translateX(${span}px); } }
     .n { animation: fade 0.6s ${EASE_OUT} both; }
-    .pk { opacity: 0; animation: hop ${TRAVEL}s linear infinite; }`;
+    @keyframes lit { 0% { opacity: 0; } 4% { opacity: 1; } 30%, 100% { opacity: 0; } }
+    .pk { opacity: 0; animation: hop ${CYCLE}s linear infinite; }
+    .lit { opacity: 0; animation: lit ${CYCLE}s linear infinite; }`;
   return svg({
     h: H,
     label: p.aria,
@@ -67,6 +71,34 @@ ${p.steps.map((s, i) => node(s, i, p.accent)).join('\n')}`,
 /* ─────────────── flows, derived from repo source ─────────────── */
 
 const flows = [
+  {
+    id: 'phf',
+    file: 'project_phatak_flow.svg',
+    accent: C.blue,
+    aria:
+      'Phatak Live architecture: GPS and the built-in rail database find nearby stations, rail ' +
+      'gates are looked up on the map, each train\'s time at the gate is interpolated by distance ' +
+      'and corrected with live delay, and the gate engine merges closing windows into open, ' +
+      'closing soon or closed.',
+    steps: [
+      {
+        title: 'Locate',
+        lines: ['GPS fix, place name and', 'stations from the rail DB.'],
+      },
+      {
+        title: 'Find Gates',
+        lines: ['Level crossings near you', 'looked up on the map.'],
+      },
+      {
+        title: 'Time Trains',
+        lines: ['Arrival at the gate is', 'interpolated by distance.'],
+      },
+      {
+        title: 'Gate Status',
+        lines: ['Live delay applied; OPEN,', 'CLOSING SOON or CLOSED.'],
+      },
+    ],
+  },
   {
     id: 'svf',
     file: 'project_studyverse_flow.svg',

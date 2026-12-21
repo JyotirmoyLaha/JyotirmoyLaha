@@ -110,6 +110,7 @@ function render(days) {
   const anchor = pi < 3 ? 'start' : pi > days.length - 4 ? 'end' : 'middle';
   const peak = max > 0
     ? `  <g class="pk">
+    <circle class="pg" cx="${f(px)}" cy="${f(py)}" r="4" fill="none" stroke="${C.cyan}" stroke-width="1.5"/>
     <circle cx="${f(px)}" cy="${f(py)}" r="4" fill="${C.cyan}" stroke="${C.bg}" stroke-width="2"/>
     <text x="${f(px)}" y="${f(py - 13)}" text-anchor="${anchor}" font-family="${SANS}" font-size="12" font-weight="600" fill="${C.hi}">${max} on ${fmtDay(days[pi].date)}</text>
   </g>`
@@ -119,10 +120,14 @@ function render(days) {
 
   const css = `
     @keyframes draw { from { stroke-dashoffset: 1; } }
-    @keyframes fade { from { opacity: 0; } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
     .ln { animation: draw 1.6s ${EASE_OUT} 0.15s both; }
     .ar { animation: fade 1.2s ${EASE_OUT} 0.5s both; }
-    .pk { animation: fade 0.5s ${EASE_OUT} 1.2s both; }`;
+    .pk { animation: fade 0.5s ${EASE_OUT} 1.2s both; }
+    @keyframes ride { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+    @keyframes ping { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+    .cm { offset-path: path('${line}'); offset-rotate: 0deg; opacity: 0; animation: fade 0.4s linear 1.7s forwards, ride 7s linear 1.7s infinite; }
+    .pg { transform-box: fill-box; transform-origin: center; animation: ping 2s ${EASE_OUT} 1.6s infinite; }`;
 
   const defs = `    <linearGradient id="ac-area" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="${C.violet}" stop-opacity="0.3"/>
@@ -146,7 +151,11 @@ ${ticks}
 
   <path class="ar" d="${area}" fill="url(#ac-area)"/>
   <path class="ln" d="${line}" fill="none" stroke="url(#ac-line)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/>
-${peak}`,
+${peak}
+  <g class="cm">
+    <circle r="9" fill="${C.cyan}" fill-opacity="0.18"/>
+    <circle r="3.5" fill="${C.cyan}"/>
+  </g>`,
   });
 }
 

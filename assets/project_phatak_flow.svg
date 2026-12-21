@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 112" width="850" height="112" role="img" aria-label="Phatak Live architecture: GPS and the built-in rail database find nearby stations, rail gates are looked up on the map, each train's time at the gate is interpolated by distance and corrected with live delay, and the gate engine merges closing windows into open, closing soon or closed.">
+  <style>
+    @keyframes fade { from { opacity: 0; } }
+    @keyframes hop { 0% { opacity: 0; transform: translateX(0); } 3%, 22% { opacity: 1; } 25%, 100% { opacity: 0; transform: translateX(23px); } }
+    .n { animation: fade 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes lit { 0% { opacity: 0; } 4% { opacity: 1; } 30%, 100% { opacity: 0; } }
+    .pk { opacity: 0; animation: hop 3.2s linear infinite; }
+    .lit { opacity: 0; animation: lit 3.2s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <line x1="192" y1="56" x2="221" y2="56" stroke="#30363d" stroke-width="1"/>
+  <circle class="pk" style="animation-delay: 0.00s" cx="195" cy="56" r="2.5" fill="#3B82F6"/>
+  <line x1="411" y1="56" x2="440" y2="56" stroke="#30363d" stroke-width="1"/>
+  <circle class="pk" style="animation-delay: 0.80s" cx="414" cy="56" r="2.5" fill="#3B82F6"/>
+  <line x1="630" y1="56" x2="659" y2="56" stroke="#30363d" stroke-width="1"/>
+  <circle class="pk" style="animation-delay: 1.60s" cx="633" cy="56" r="2.5" fill="#3B82F6"/>
+
+  <g class="n" style="animation-delay: 0.00s">
+    <rect x="2.5" y="14.5" width="189" height="83" rx="10" fill="#161b22" stroke="#30363d"/>
+    <rect class="lit" style="animation-delay: 0.00s" x="2.5" y="14.5" width="189" height="83" rx="10" fill="none" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="16" y="40" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,monospace" font-size="11" font-weight="600" fill="#3B82F6">1</text>
+    <text x="32" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Locate</text>
+    <text x="16" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">GPS fix, place name and</text>
+    <text x="16" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">stations from the rail DB.</text>
+  </g>
+  <g class="n" style="animation-delay: 0.07s">
+    <rect x="221.5" y="14.5" width="189" height="83" rx="10" fill="#161b22" stroke="#30363d"/>
+    <rect class="lit" style="animation-delay: 0.80s" x="221.5" y="14.5" width="189" height="83" rx="10" fill="none" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="235" y="40" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,monospace" font-size="11" font-weight="600" fill="#3B82F6">2</text>
+    <text x="251" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Find Gates</text>
+    <text x="235" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">Level crossings near you</text>
+    <text x="235" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">looked up on the map.</text>
+  </g>
+  <g class="n" style="animation-delay: 0.14s">
+    <rect x="440.5" y="14.5" width="189" height="83" rx="10" fill="#161b22" stroke="#30363d"/>
+    <rect class="lit" style="animation-delay: 1.60s" x="440.5" y="14.5" width="189" height="83" rx="10" fill="none" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="454" y="40" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,monospace" font-size="11" font-weight="600" fill="#3B82F6">3</text>
+    <text x="470" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Time Trains</text>
+    <text x="454" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">Arrival at the gate is</text>
+    <text x="454" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">interpolated by distance.</text>
+  </g>
+  <g class="n" style="animation-delay: 0.21s">
+    <rect x="659.5" y="14.5" width="189" height="83" rx="10" fill="#161b22" stroke="#30363d"/>
+    <rect class="lit" style="animation-delay: 2.40s" x="659.5" y="14.5" width="189" height="83" rx="10" fill="none" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="673" y="40" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,monospace" font-size="11" font-weight="600" fill="#3B82F6">4</text>
+    <text x="689" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Gate Status</text>
+    <text x="673" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">Live delay applied; OPEN,</text>
+    <text x="673" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">CLOSING SOON or CLOSED.</text>
+  </g>
+</svg>

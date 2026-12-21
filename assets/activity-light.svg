@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 250" width="850" height="250" role="img" aria-label="366 contributions by JyotirmoyLaha in the last 31 days, peaking at 88 on Dec 6">
   <style>
     @keyframes draw { from { stroke-dashoffset: 1; } }
-    @keyframes fade { from { opacity: 0; } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
     .ln { animation: draw 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
     .ar { animation: fade 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
     .pk { animation: fade 0.5s cubic-bezier(0.16, 1, 0.3, 1) 1.2s both; }
+    @keyframes ride { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+    @keyframes ping { 0% { opacity: 0.6; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+    .cm { offset-path: path('M34.0 188.0 L61.1 186.5 L88.1 212.0 L115.2 212.0 L142.3 212.0 L169.3 212.0 L196.4 159.5 L223.5 128.0 L250.5 209.0 L277.6 212.0 L304.7 203.0 L331.7 207.5 L358.8 203.0 L385.9 212.0 L412.9 204.5 L440.0 80.0 L467.1 194.0 L494.1 167.0 L521.2 198.5 L548.3 212.0 L575.3 206.0 L602.4 203.0 L629.5 194.0 L656.5 203.0 L683.6 197.0 L710.7 200.0 L737.7 209.0 L764.8 212.0 L791.9 201.5 L818.9 186.5 L846.0 198.5'); offset-rotate: 0deg; opacity: 0; animation: fade 0.4s linear 1.7s forwards, ride 7s linear 1.7s infinite; }
+    .pg { transform-box: fill-box; transform-origin: center; animation: ping 2s cubic-bezier(0.16, 1, 0.3, 1) 1.6s infinite; }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
     }
@@ -39,7 +43,12 @@
   <path class="ar" d="M34.0 188.0 L61.1 186.5 L88.1 212.0 L115.2 212.0 L142.3 212.0 L169.3 212.0 L196.4 159.5 L223.5 128.0 L250.5 209.0 L277.6 212.0 L304.7 203.0 L331.7 207.5 L358.8 203.0 L385.9 212.0 L412.9 204.5 L440.0 80.0 L467.1 194.0 L494.1 167.0 L521.2 198.5 L548.3 212.0 L575.3 206.0 L602.4 203.0 L629.5 194.0 L656.5 203.0 L683.6 197.0 L710.7 200.0 L737.7 209.0 L764.8 212.0 L791.9 201.5 L818.9 186.5 L846.0 198.5 L846.0 212 L34 212 Z" fill="url(#ac-area)"/>
   <path class="ln" d="M34.0 188.0 L61.1 186.5 L88.1 212.0 L115.2 212.0 L142.3 212.0 L169.3 212.0 L196.4 159.5 L223.5 128.0 L250.5 209.0 L277.6 212.0 L304.7 203.0 L331.7 207.5 L358.8 203.0 L385.9 212.0 L412.9 204.5 L440.0 80.0 L467.1 194.0 L494.1 167.0 L521.2 198.5 L548.3 212.0 L575.3 206.0 L602.4 203.0 L629.5 194.0 L656.5 203.0 L683.6 197.0 L710.7 200.0 L737.7 209.0 L764.8 212.0 L791.9 201.5 L818.9 186.5 L846.0 198.5" fill="none" stroke="url(#ac-line)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/>
   <g class="pk">
+    <circle class="pg" cx="440.0" cy="80.0" r="4" fill="none" stroke="#0e7490" stroke-width="1.5"/>
     <circle cx="440.0" cy="80.0" r="4" fill="#0e7490" stroke="#ffffff" stroke-width="2"/>
     <text x="440.0" y="67.0" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#1f2328">88 on Dec 6</text>
+  </g>
+  <g class="cm">
+    <circle r="9" fill="#0e7490" fill-opacity="0.18"/>
+    <circle r="3.5" fill="#0e7490"/>
   </g>
 </svg>
