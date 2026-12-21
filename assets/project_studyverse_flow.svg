@@ -1,72 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 130" width="850" height="130" role="img" aria-label="StudyVerse architecture: Google sign-in via Firebase Auth, Canvas-based image compression, writes to Cloud Firestore, then streak and stat computation on read.">
-  <defs>
-    <linearGradient id="svf-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="100%" stop-color="#0f1420"/>
-    </linearGradient>
-    <linearGradient id="svf-node" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#161b22"/>
-      <stop offset="100%" stop-color="#0f1420"/>
-    </linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 112" width="850" height="112" role="img" aria-label="StudyVerse architecture: Google sign-in via Firebase Auth, Canvas-based image compression, writes to Cloud Firestore, then streak and stat computation on read.">
+  <style>
+    @keyframes fade { from { opacity: 0; } }
+    @keyframes hop { 0% { opacity: 0; transform: translateX(0); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(23px); } }
+    .n { animation: fade 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .pk { opacity: 0; animation: hop 2.4s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+  <line x1="192" y1="56" x2="221" y2="56" stroke="#30363d" stroke-width="1"/>
+  <circle class="pk" style="animation-delay: 0.00s" cx="195" cy="56" r="2.5" fill="#8B5CF6"/>
+  <line x1="411" y1="56" x2="440" y2="56" stroke="#30363d" stroke-width="1"/>
+  <circle class="pk" style="animation-delay: 0.80s" cx="414" cy="56" r="2.5" fill="#8B5CF6"/>
+  <line x1="630" y1="56" x2="659" y2="56" stroke="#30363d" stroke-width="1"/>
+  <circle class="pk" style="animation-delay: 1.60s" cx="633" cy="56" r="2.5" fill="#8B5CF6"/>
 
-  <rect x="0.75" y="0.75" width="848.5" height="128.5" rx="14" fill="url(#svf-bg)" stroke="#30363d" stroke-width="1.5"/>
-
-  <g>
-    <line x1="210" y1="65" x2="230" y2="65" stroke="#30363d" stroke-width="1.6" stroke-dasharray="3 4"/>
-    <path d="M224,61.5 L230,65 L224,68.5" fill="none" stroke="#8B5CF6" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cy="65" r="2.6" fill="#8B5CF6">
-      <animate attributeName="cx" values="210;228" dur="2.2s" begin="0s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;1;0" dur="2.2s" begin="0s" repeatCount="indefinite"/>
-    </circle>
+  <g class="n" style="animation-delay: 0.00s">
+    <rect x="2.5" y="14.5" width="189" height="83" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="16" y="40" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,monospace" font-size="11" font-weight="600" fill="#8B5CF6">1</text>
+    <text x="32" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Google Sign-In</text>
+    <text x="16" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">signInWithPopup via Firebase</text>
+    <text x="16" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">Auth compat SDK.</text>
   </g>
-  <g>
-    <line x1="414" y1="65" x2="434" y2="65" stroke="#30363d" stroke-width="1.6" stroke-dasharray="3 4"/>
-    <path d="M428,61.5 L434,65 L428,68.5" fill="none" stroke="#8B5CF6" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cy="65" r="2.6" fill="#8B5CF6">
-      <animate attributeName="cx" values="414;432" dur="2.2s" begin="0.5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;1;0" dur="2.2s" begin="0.5s" repeatCount="indefinite"/>
-    </circle>
+  <g class="n" style="animation-delay: 0.07s">
+    <rect x="221.5" y="14.5" width="189" height="83" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="235" y="40" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,monospace" font-size="11" font-weight="600" fill="#8B5CF6">2</text>
+    <text x="251" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Compose Entry</text>
+    <text x="235" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">Study or life log captured</text>
+    <text x="235" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">in the browser.</text>
   </g>
-  <g>
-    <line x1="618" y1="65" x2="638" y2="65" stroke="#30363d" stroke-width="1.6" stroke-dasharray="3 4"/>
-    <path d="M632,61.5 L638,65 L632,68.5" fill="none" stroke="#8B5CF6" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cy="65" r="2.6" fill="#8B5CF6">
-      <animate attributeName="cx" values="618;636" dur="2.2s" begin="1s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;1;0" dur="2.2s" begin="1s" repeatCount="indefinite"/>
-    </circle>
+  <g class="n" style="animation-delay: 0.14s">
+    <rect x="440.5" y="14.5" width="189" height="83" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="454" y="40" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,monospace" font-size="11" font-weight="600" fill="#8B5CF6">3</text>
+    <text x="470" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Canvas Compress</text>
+    <text x="454" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">Images downscaled with the</text>
+    <text x="454" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">Canvas API before upload.</text>
   </g>
-
-  <g>
-    <rect x="28" y="28" width="180" height="74" rx="10" fill="url(#svf-node)" stroke="#30363d" stroke-width="1.2"/>
-    <rect x="40" y="39" width="19" height="17" rx="4" fill="#8B5CF6" fill-opacity="0.16" stroke="#8B5CF6" stroke-opacity="0.4" stroke-width="1"/>
-    <text x="49.5" y="51" text-anchor="middle" font-family="ui-monospace,'Cascadia Code',Consolas,monospace" font-size="9" font-weight="700" fill="#8B5CF6">01</text>
-    <text x="66" y="52" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#e6edf3">Google Sign-In</text>
-    <text x="40" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.5" fill="#8b949e">signInWithPopup via Firebase</text>
-    <text x="40" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.5" fill="#8b949e">Auth compat SDK.</text>
-  </g>
-  <g>
-    <rect x="232" y="28" width="180" height="74" rx="10" fill="url(#svf-node)" stroke="#30363d" stroke-width="1.2"/>
-    <rect x="244" y="39" width="19" height="17" rx="4" fill="#8B5CF6" fill-opacity="0.16" stroke="#8B5CF6" stroke-opacity="0.4" stroke-width="1"/>
-    <text x="253.5" y="51" text-anchor="middle" font-family="ui-monospace,'Cascadia Code',Consolas,monospace" font-size="9" font-weight="700" fill="#8B5CF6">02</text>
-    <text x="270" y="52" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#e6edf3">Compose Entry</text>
-    <text x="244" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.5" fill="#8b949e">Study or life log captured</text>
-    <text x="244" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.5" fill="#8b949e">in the browser.</text>
-  </g>
-  <g>
-    <rect x="436" y="28" width="180" height="74" rx="10" fill="url(#svf-node)" stroke="#30363d" stroke-width="1.2"/>
-    <rect x="448" y="39" width="19" height="17" rx="4" fill="#8B5CF6" fill-opacity="0.16" stroke="#8B5CF6" stroke-opacity="0.4" stroke-width="1"/>
-    <text x="457.5" y="51" text-anchor="middle" font-family="ui-monospace,'Cascadia Code',Consolas,monospace" font-size="9" font-weight="700" fill="#8B5CF6">03</text>
-    <text x="474" y="52" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#e6edf3">Canvas Compress</text>
-    <text x="448" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.5" fill="#8b949e">Attachments downscaled with</text>
-    <text x="448" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.5" fill="#8b949e">the Canvas API before upload.</text>
-  </g>
-  <g>
-    <rect x="640" y="28" width="180" height="74" rx="10" fill="url(#svf-node)" stroke="#30363d" stroke-width="1.2"/>
-    <rect x="652" y="39" width="19" height="17" rx="4" fill="#8B5CF6" fill-opacity="0.16" stroke="#8B5CF6" stroke-opacity="0.4" stroke-width="1"/>
-    <text x="661.5" y="51" text-anchor="middle" font-family="ui-monospace,'Cascadia Code',Consolas,monospace" font-size="9" font-weight="700" fill="#8B5CF6">04</text>
-    <text x="678" y="52" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#e6edf3">Firestore Write</text>
-    <text x="652" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.5" fill="#8b949e">Entries persisted per user;</text>
-    <text x="652" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.5" fill="#8b949e">streaks derived on read.</text>
+  <g class="n" style="animation-delay: 0.21s">
+    <rect x="659.5" y="14.5" width="189" height="83" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="673" y="40" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,monospace" font-size="11" font-weight="600" fill="#8B5CF6">4</text>
+    <text x="689" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#e6edf3">Firestore Write</text>
+    <text x="673" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">Entries persisted per user;</text>
+    <text x="673" y="80" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="11.5" fill="#8b949e">streaks derived on read.</text>
   </g>
 </svg>

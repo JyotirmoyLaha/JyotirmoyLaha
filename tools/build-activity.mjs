@@ -15,6 +15,7 @@
 import { writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { C, SANS, W, EASE_OUT, svg } from './lib/theme.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'assets', 'activity.svg');
@@ -22,24 +23,8 @@ const OUT = join(ROOT, 'assets', 'activity.svg');
 const LOGIN = 'JyotirmoyLaha';
 const DAYS = 31;
 
-// Every colour here has a pair in build-light.mjs MAP.
-const C = {
-  bg: '#0d1117',
-  elev: '#161b22',
-  border: '#30363d',
-  hi: '#e6edf3',
-  lo: '#8b949e',
-  violet: '#8B5CF6',
-  blue: '#3B82F6',
-  cyan: '#00F2FE',
-};
-
-const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-const MONO = "ui-monospace,'Cascadia Code',Consolas,monospace";
-
-const W = 850;
-const H = 300;
-const PLOT = { l: 52, r: 822, t: 70, b: 246 };
+const H = 250;
+const PLOT = { l: 34, r: 846, t: 62, b: 212 };
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const fmtDay = (iso) => {
@@ -78,12 +63,12 @@ async function fetchDays() {
   return days.slice(-DAYS);
 }
 
-/** Round the axis top up to 1/2/5 x 10^n, split into 4 bands. */
+/** Round the axis top up to 1/2/2.5/5 x 10^n, split into 4 bands. */
 function niceMax(max) {
   if (max <= 4) return 4;
   const raw = max / 4;
   const mag = 10 ** Math.floor(Math.log10(raw));
-  const step = [1, 2, 5, 10].map((s) => s * mag).find((s) => s >= raw);
+  const step = [1, 2, 2.5, 5, 10].map((s) => s * mag).find((s) => s >= raw);
   return step * 4;
 }
 
@@ -100,12 +85,12 @@ function render(days) {
   const line = pts.map(([px, py], i) => `${i ? 'L' : 'M'}${f(px)} ${f(py)}`).join(' ');
   const area = `${line} L${f(PLOT.r)} ${PLOT.b} L${PLOT.l} ${PLOT.b} Z`;
 
-  const grid = [0, 1, 2, 3, 4]
+  const grid = [0, 2, 4]
     .map((k) => {
       const v = (top / 4) * k;
       const gy = f(y(v));
-      return `  <line x1="${PLOT.l}" y1="${gy}" x2="${PLOT.r}" y2="${gy}" stroke="${C.border}" stroke-width="1"${k ? ' stroke-dasharray="3 5"' : ''} />
-  <text x="${PLOT.l - 12}" y="${gy}" dy="3.5" text-anchor="end" font-family="${MONO}" font-size="10" fill="${C.lo}">${v}</text>`;
+      return `  <line x1="${PLOT.l}" y1="${gy}" x2="${PLOT.r}" y2="${gy}" stroke="${C.border}" stroke-width="1"${k ? ' stroke-dasharray="2 4"' : ''}/>
+  <text x="${PLOT.l - 10}" y="${gy}" dy="4" text-anchor="end" font-family="${SANS}" font-size="11" fill="${C.lo}">${v}</text>`;
     })
     .join('\n');
 
@@ -113,16 +98,9 @@ function render(days) {
   const ticks = days
     .map((d, i) => ({ d, i }))
     .filter(({ i }) => (days.length - 1 - i) % 5 === 0)
-    .map(
-      ({ d, i }) =>
-        `  <text x="${f(x(i))}" y="${PLOT.b + 20}" text-anchor="middle" font-family="${MONO}" font-size="10" fill="${C.lo}">${fmtDay(d.date)}</text>`
-    )
-    .join('\n');
-
-  const dots = pts
-    .map(([px, py], i) => {
-      const peak = days[i].count === max && max > 0;
-      return `  <circle cx="${f(px)}" cy="${f(py)}" r="${peak ? 4 : 2.6}" fill="${peak ? C.cyan : C.bg}" stroke="${C.cyan}" stroke-width="1.6" />`;
+    .map(({ d, i }) => {
+      const anchor = i === days.length - 1 ? 'end' : 'middle';
+      return `  <text x="${f(x(i))}" y="${PLOT.b + 24}" text-anchor="${anchor}" font-family="${SANS}" font-size="11" fill="${C.lo}">${fmtDay(d.date)}</text>`;
     })
     .join('\n');
 
@@ -131,42 +109,45 @@ function render(days) {
   const [px, py] = pts[pi];
   const anchor = pi < 3 ? 'start' : pi > days.length - 4 ? 'end' : 'middle';
   const peak = max > 0
-    ? `  <text x="${f(px)}" y="${f(py - 12)}" text-anchor="${anchor}" font-family="${MONO}" font-size="10.5" font-weight="700" fill="${C.hi}">${max} · ${fmtDay(days[pi].date)}</text>`
+    ? `  <g class="pk">
+    <circle cx="${f(px)}" cy="${f(py)}" r="4" fill="${C.cyan}" stroke="${C.bg}" stroke-width="2"/>
+    <text x="${f(px)}" y="${f(py - 13)}" text-anchor="${anchor}" font-family="${SANS}" font-size="12" font-weight="600" fill="${C.hi}">${max} on ${fmtDay(days[pi].date)}</text>
+  </g>`
     : '';
 
-  const updated = new Date().toISOString().slice(0, 10);
+  const updated = fmtDay(new Date().toISOString().slice(0, 10));
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${total} contributions by ${LOGIN} in the last ${DAYS} days">
-  <defs>
-    <linearGradient id="ac-area" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${C.violet}" stop-opacity="0.38" />
-      <stop offset="100%" stop-color="${C.violet}" stop-opacity="0" />
+  const css = `
+    @keyframes draw { from { stroke-dashoffset: 1; } }
+    @keyframes fade { from { opacity: 0; } }
+    .ln { animation: draw 1.6s ${EASE_OUT} 0.15s both; }
+    .ar { animation: fade 1.2s ${EASE_OUT} 0.5s both; }
+    .pk { animation: fade 0.5s ${EASE_OUT} 1.2s both; }`;
+
+  const defs = `    <linearGradient id="ac-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${C.violet}" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="${C.violet}" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="ac-line" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="${C.violet}" />
-      <stop offset="60%" stop-color="${C.blue}" />
-      <stop offset="100%" stop-color="${C.cyan}" />
-    </linearGradient>
-  </defs>
+      <stop offset="0%" stop-color="${C.violet}"/>
+      <stop offset="100%" stop-color="${C.cyan}"/>
+    </linearGradient>`;
 
-  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="12" fill="${C.bg}" stroke="${C.border}" />
-
-  <text x="24" y="36" font-family="${SANS}" font-size="16" font-weight="700" fill="${C.hi}">Contribution Activity</text>
-  <text x="${W - 24}" y="35" text-anchor="end" font-family="${MONO}" font-size="10.5" letter-spacing="1.6" fill="${C.lo}">${total} CONTRIBUTIONS · LAST ${DAYS} DAYS</text>
+  return svg({
+    h: H,
+    label: `${total} contributions by ${LOGIN} in the last ${DAYS} days, peaking at ${max} on ${fmtDay(days[pi].date)}`,
+    css,
+    defs,
+    body: `  <text x="2" y="24" font-family="${SANS}" font-size="15" fill="${C.lo}"><tspan font-weight="600" fill="${C.hi}">${total} contributions</tspan> in the last ${DAYS} days</text>
+  <text x="${W - 2}" y="24" text-anchor="end" font-family="${SANS}" font-size="12" fill="${C.lo}">Updated ${updated}</text>
 
 ${grid}
 ${ticks}
 
-  <path d="${area}" fill="url(#ac-area)" />
-  <path d="${line}" fill="none" stroke="url(#ac-line)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0">
-    <animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.6s" fill="freeze" />
-  </path>
-${dots}
-${peak}
-
-  <text x="${W - 24}" y="${H - 14}" text-anchor="end" font-family="${MONO}" font-size="9.5" fill="${C.lo}">updated ${updated} UTC</text>
-</svg>
-`;
+  <path class="ar" d="${area}" fill="url(#ac-area)"/>
+  <path class="ln" d="${line}" fill="none" stroke="url(#ac-line)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/>
+${peak}`,
+  });
 }
 
 const days = await fetchDays();

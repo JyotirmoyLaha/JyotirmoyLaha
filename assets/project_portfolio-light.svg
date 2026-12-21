@@ -1,107 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 180" width="850" height="180" role="img" aria-label="Personal Portfolio — React and Vite portfolio with 3D scenes and a Groq-backed chatbot">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 196" width="850" height="196" role="img" aria-label="Personal Portfolio: React and Vite portfolio with Three.js and Spline 3D scenes, plus a FastAPI chatbot running Groq LLM completions over scraped content. React, Vite, TypeScript, Tailwind, Three.js, FastAPI, Groq.">
+  <style>
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+    @keyframes fade { from { opacity: 0; } }
+    .t { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .t2 { animation-delay: 0.08s; }
+    .t3 { animation-delay: 0.16s; }
+    .art { animation: fade 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+    
+    @keyframes glow { 50% { opacity: 0.45; } }
+    @keyframes point { 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(46px, 26px); } 65% { transform: translate(12px, 34px); } }
+    .hb { animation: glow 4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    .cur { animation: point 9s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
   <defs>
-    <linearGradient id="pf-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#f6f8fa"/>
-    </linearGradient>
-    <linearGradient id="pf-rule" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.55"/>
+    <radialGradient id="pf-wash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.2"/>
       <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="pf-soft" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="26"/>
-    </filter>
+    </radialGradient>
   </defs>
-
-  <!-- card -->
-  <rect x="0.75" y="0.75" width="848.5" height="178.5" rx="14" fill="url(#pf-bg)" stroke="#d0d7de" stroke-width="1.5"/>
-
-  <!-- ambient wash behind the artwork -->
-  <circle cx="726" cy="90" r="70" fill="#7c3aed" opacity="0.10" filter="url(#pf-soft)"/>
-
-
-  <!-- title -->
-  <rect x="28" y="34" width="8" height="8" rx="1.6" fill="#7c3aed" transform="rotate(45 32 38)"/>
-  <text x="48" y="43" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="800" letter-spacing="0.1" fill="#1f2328">Personal Portfolio</text>
-
-  <!-- status pill — kept inside the text column so it can never collide
-       with the artwork panel on the right -->
-  <g transform="translate(522, 27)">
-    <rect width="78" height="21" rx="10.5" fill="#f6f8fa" stroke="#7c3aed" stroke-opacity="0.5" stroke-width="1"/>
-    <circle cx="14" cy="10.5" r="3.2" fill="#3fb950">
-      <animate attributeName="opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/>
-    </circle>
-    <text x="25" y="14.5" font-family="ui-monospace,'Cascadia Code',Consolas,monospace" font-size="9.5" font-weight="700" letter-spacing="1.1" fill="#59636e">LIVE</text>
+  <g class="t">
+    <text x="2" y="50" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="-0.4" fill="#1f2328">Personal Portfolio</text>
+    <text x="560" y="49" text-anchor="end" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13" fill="#59636e">Full stack</text>
+  </g>
+  <g class="t t2">
+    <text x="2" y="84" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="15" fill="#59636e">React and Vite portfolio with Three.js and Spline 3D scenes, plus</text>
+    <text x="2" y="106" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="15" fill="#59636e">a FastAPI chatbot answering with Groq LLM completions.</text>
+  </g>
+  <g class="t t3">
+    <rect x="2" y="128" width="558" height="1" fill="#d0d7de"/>
+    <text x="2" y="156" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="13.5" fill="#3d444d" xml:space="preserve"><tspan>React</tspan><tspan fill="#d0d7de">  /  </tspan><tspan>TypeScript</tspan><tspan fill="#d0d7de">  /  </tspan><tspan>Three.js</tspan><tspan fill="#d0d7de">  /  </tspan><tspan>FastAPI</tspan><tspan fill="#d0d7de">  /  </tspan><tspan>Groq</tspan></text>
   </g>
 
-  <!-- rule -->
-  <rect x="28" y="57" width="572" height="1.1" fill="url(#pf-rule)"/>
-
-  <!-- column separator -->
-  <line x1="626" y1="30" x2="626" y2="150" stroke="#d0d7de" stroke-width="1" stroke-dasharray="3 5" opacity="0.8"/>
-
-  <!-- description -->
-  <text x="28" y="83" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" fill="#59636e">React + Vite portfolio with Three.js and Spline 3D scenes, plus a</text>
-  <text x="28" y="103" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" fill="#59636e">FastAPI chatbot running Groq LLM completions over scraped content.</text>
-
-  <!-- tech pills -->
-    <g transform="translate(28, 120)">
-      <rect width="53" height="22" rx="5" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-      <text x="26.5" y="14.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.4" fill="#3d444d">React</text>
-    </g>
-    <g transform="translate(88, 120)">
-      <rect width="46" height="22" rx="5" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-      <text x="23" y="14.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.4" fill="#3d444d">Vite</text>
-    </g>
-    <g transform="translate(141, 120)">
-      <rect width="86" height="22" rx="5" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-      <text x="43" y="14.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.4" fill="#3d444d">TypeScript</text>
-    </g>
-    <g transform="translate(234, 120)">
-      <rect width="73" height="22" rx="5" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-      <text x="36.5" y="14.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.4" fill="#3d444d">Tailwind</text>
-    </g>
-    <g transform="translate(314, 120)">
-      <rect width="73" height="22" rx="5" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-      <text x="36.5" y="14.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.4" fill="#3d444d">Three.js</text>
-    </g>
-    <g transform="translate(394, 120)">
-      <rect width="66" height="22" rx="5" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-      <text x="33" y="14.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.4" fill="#3d444d">FastAPI</text>
-    </g>
-    <g transform="translate(467, 120)">
-      <rect width="66" height="22" rx="5" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
-      <text x="33" y="14.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.4" fill="#3d444d">Groq AI</text>
-    </g>
-
-  <!-- artwork -->
-  <g transform="translate(668, 34)">
-    <rect x="0" y="0" width="112" height="86" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.4"/>
-    <path d="M0,8 A8,8 0 0,1 8,0 L104,0 A8,8 0 0,1 112,8 L112,18 L0,18 Z" fill="#ffffff"/>
-    <line x1="0" y1="18" x2="112" y2="18" stroke="#d0d7de" stroke-width="1"/>
-    <circle cx="12" cy="9" r="2.6" fill="#FF5F56"/>
-    <circle cx="21" cy="9" r="2.6" fill="#FFBD2E"/>
-    <circle cx="30" cy="9" r="2.6" fill="#27C93F"/>
-    <rect x="44" y="6" width="56" height="6" rx="3" fill="#d0d7de"/>
-    <!-- hero block -->
-    <rect x="10" y="26" width="44" height="26" rx="4" fill="#7c3aed" opacity="0.75">
-      <animate attributeName="opacity" values="0.45;0.85;0.45" dur="4s" repeatCount="indefinite"/>
-    </rect>
-    <g fill="#d0d7de">
-      <rect x="60" y="26" width="42" height="4" rx="2"/>
-      <rect x="60" y="35" width="34" height="4" rx="2"/>
-      <rect x="60" y="44" width="42" height="4" rx="2"/>
-    </g>
-    <!-- grid -->
-    <g fill="#ffffff" stroke="#d0d7de" stroke-width="1">
-      <rect x="10" y="60" width="28" height="16" rx="3"/>
-      <rect x="42" y="60" width="28" height="16" rx="3"/>
-      <rect x="74" y="60" width="28" height="16" rx="3"/>
-    </g>
-    <!-- cursor -->
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="0,0; 46,26; 12,34; 0,0" dur="9s" repeatCount="indefinite"/>
-      <path d="M56,52 L56,70 L61,65 L64,72 L67,70 L64,63 L70,63 Z" fill="#1f2328" stroke="#ffffff" stroke-width="1.2"/>
+  <!-- artwork panel -->
+  <g class="art">
+    <rect x="608.5" y="14.5" width="239" height="167" rx="14" fill="#f6f8fa" stroke="#d0d7de"/>
+    <ellipse cx="728" cy="98" rx="100" ry="76" fill="url(#pf-wash)"/>
+    <g transform="translate(672, 42)">
+      <rect x="0" y="0" width="112" height="86" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.2"/>
+      <line x1="0" y1="18" x2="112" y2="18" stroke="#d0d7de" stroke-width="1"/>
+      <circle cx="12" cy="9" r="2.6" fill="#ff5f57"/>
+      <circle cx="21" cy="9" r="2.6" fill="#febc2e"/>
+      <circle cx="30" cy="9" r="2.6" fill="#28c840"/>
+      <rect x="44" y="6" width="56" height="6" rx="3" fill="#d0d7de"/>
+      <rect class="hb" x="10" y="26" width="44" height="26" rx="4" fill="#7c3aed" opacity="0.85"/>
+      <g fill="#d0d7de">
+        <rect x="60" y="26" width="42" height="4" rx="2"/>
+        <rect x="60" y="35" width="34" height="4" rx="2"/>
+        <rect x="60" y="44" width="42" height="4" rx="2"/>
+      </g>
+      <g fill="#f6f8fa" stroke="#d0d7de" stroke-width="1">
+        <rect x="10" y="60" width="28" height="16" rx="3"/>
+        <rect x="42" y="60" width="28" height="16" rx="3"/>
+        <rect x="74" y="60" width="28" height="16" rx="3"/>
+      </g>
+      <g class="cur">
+        <path d="M56,52 L56,70 L61,65 L64,72 L67,70 L64,63 L70,63 Z" fill="#1f2328" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
+      </g>
     </g>
   </g>
 </svg>

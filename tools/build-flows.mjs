@@ -11,93 +11,57 @@
 import { writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { C, SANS, MONO, W, EASE_OUT, esc, svg, textWidth } from './lib/theme.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'assets');
 
-const C = {
-  bg: '#0d1117',
-  bgAlt: '#0f1420',
-  elev: '#161b22',
-  border: '#30363d',
-  hi: '#e6edf3',
-  lo: '#8b949e',
-  violet: '#8B5CF6',
-  blue: '#3B82F6',
-  cyan: '#00F2FE',
-};
+const H = 112;
+const NODE_W = 190;
+const NODE_H = 84;
+const NODE_Y = 14;
+const XS = [2, 221, 440, 659]; // 4 columns, 29px gutters, right edge 849
+const TRAVEL = 2.4; // seconds for one packet to cross one connector
 
-const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-const MONO = "ui-monospace,'Cascadia Code',Consolas,monospace";
-
-const W = 850;
-const H = 130;
-const NODE_W = 180;
-const NODE_H = 74;
-const NODE_Y = 28; // equal top and bottom margin
-const XS = [28, 232, 436, 640]; // 4 columns, 24px gutters, right edge 820
-
-const esc = (s) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-// rough advance widths; enough to catch overflow before it ships
-const fits = (s, px, size) => s.length * size * 0.52 <= px;
-
-function node(step, i, accent, uid) {
+function node(step, i, accent) {
   const x = XS[i];
-  const n = String(i + 1).padStart(2, '0');
-
-  if (!fits(step.title, NODE_W - 46, 11)) console.warn(`  ! title too long: ${step.title}`);
+  if (textWidth(step.title, 13, 600) > NODE_W - 50) console.warn(`  ! title too long: ${step.title}`);
   for (const l of step.lines) {
-    if (!fits(l, NODE_W - 24, 8.5)) console.warn(`  ! desc too long: ${l}`);
+    if (l.length * 11.5 * 0.5 > NODE_W - 28) console.warn(`  ! desc too long: ${l}`);
   }
-
-  return `  <g>
-    <rect x="${x}" y="${NODE_Y}" width="${NODE_W}" height="${NODE_H}" rx="10" fill="url(#${uid}-node)" stroke="${C.border}" stroke-width="1.2"/>
-    <rect x="${x + 12}" y="${NODE_Y + 11}" width="19" height="17" rx="4" fill="${accent}" fill-opacity="0.16" stroke="${accent}" stroke-opacity="0.4" stroke-width="1"/>
-    <text x="${x + 21.5}" y="${NODE_Y + 23}" text-anchor="middle" font-family="${MONO}" font-size="9" font-weight="700" fill="${accent}">${n}</text>
-    <text x="${x + 38}" y="${NODE_Y + 24}" font-family="${SANS}" font-size="11" font-weight="700" fill="${C.hi}">${esc(step.title)}</text>
-    <text x="${x + 12}" y="${NODE_Y + 46}" font-family="${SANS}" font-size="8.5" fill="${C.lo}">${esc(step.lines[0])}</text>
-    <text x="${x + 12}" y="${NODE_Y + 58}" font-family="${SANS}" font-size="8.5" fill="${C.lo}">${esc(step.lines[1] ?? '')}</text>
+  return `  <g class="n" style="animation-delay: ${(i * 0.07).toFixed(2)}s">
+    <rect x="${x + 0.5}" y="${NODE_Y + 0.5}" width="${NODE_W - 1}" height="${NODE_H - 1}" rx="10" fill="${C.elev}" stroke="${C.border}"/>
+    <text x="${x + 14}" y="${NODE_Y + 26}" font-family="${MONO}" font-size="11" font-weight="600" fill="${accent}">${i + 1}</text>
+    <text x="${x + 30}" y="${NODE_Y + 26}" font-family="${SANS}" font-size="13" font-weight="600" fill="${C.hi}">${esc(step.title)}</text>
+    <text x="${x + 14}" y="${NODE_Y + 50}" font-family="${SANS}" font-size="11.5" fill="${C.lo}">${esc(step.lines[0])}</text>
+    <text x="${x + 14}" y="${NODE_Y + 66}" font-family="${SANS}" font-size="11.5" fill="${C.lo}">${esc(step.lines[1] ?? '')}</text>
   </g>`;
 }
 
-/** Dashed connector with a travelling dot — the only motion in the diagram. */
+/** Hairline connector with one packet crossing it, connectors firing in turn. */
 function connector(i, accent) {
   const x1 = XS[i] + NODE_W;
   const x2 = XS[i + 1];
   const y = NODE_Y + NODE_H / 2;
-  return `  <g>
-    <line x1="${x1 + 2}" y1="${y}" x2="${x2 - 2}" y2="${y}" stroke="${C.border}" stroke-width="1.6" stroke-dasharray="3 4"/>
-    <path d="M${x2 - 8},${y - 3.5} L${x2 - 2},${y} L${x2 - 8},${y + 3.5}" fill="none" stroke="${accent}" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cy="${y}" r="2.6" fill="${accent}">
-      <animate attributeName="cx" values="${x1 + 2};${x2 - 4}" dur="2.2s" begin="${i * 0.5}s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;1;0" dur="2.2s" begin="${i * 0.5}s" repeatCount="indefinite"/>
-    </circle>
-  </g>`;
+  return `  <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${C.border}" stroke-width="1"/>
+  <circle class="pk" style="animation-delay: ${(i * TRAVEL / 3).toFixed(2)}s" cx="${x1 + 3}" cy="${y}" r="2.5" fill="${accent}"/>`;
 }
 
 function flow(p) {
-  const uid = p.id;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(p.aria)}">
-  <defs>
-    <linearGradient id="${uid}-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${C.bg}"/>
-      <stop offset="100%" stop-color="${C.bgAlt}"/>
-    </linearGradient>
-    <linearGradient id="${uid}-node" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="${C.elev}"/>
-      <stop offset="100%" stop-color="${C.bgAlt}"/>
-    </linearGradient>
-  </defs>
+  const span = XS[1] - XS[0] - NODE_W - 6;
+  const css = `
+    @keyframes fade { from { opacity: 0; } }
+    @keyframes hop { 0% { opacity: 0; transform: translateX(0); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(${span}px); } }
+    .n { animation: fade 0.6s ${EASE_OUT} both; }
+    .pk { opacity: 0; animation: hop ${TRAVEL}s linear infinite; }`;
+  return svg({
+    h: H,
+    label: p.aria,
+    css,
+    body: `${[0, 1, 2].map((i) => connector(i, p.accent)).join('\n')}
 
-  <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="14" fill="url(#${uid}-bg)" stroke="${C.border}" stroke-width="1.5"/>
-
-${[0, 1, 2].map((i) => connector(i, p.accent)).join('\n')}
-
-${p.steps.map((s, i) => node(s, i, p.accent, uid)).join('\n')}
-</svg>
-`;
+${p.steps.map((s, i) => node(s, i, p.accent)).join('\n')}`,
+  });
 }
 
 /* ─────────────── flows, derived from repo source ─────────────── */
@@ -121,7 +85,7 @@ const flows = [
       },
       {
         title: 'Canvas Compress',
-        lines: ['Attachments downscaled with', 'the Canvas API before upload.'],
+        lines: ['Images downscaled with the', 'Canvas API before upload.'],
       },
       {
         title: 'Firestore Write',

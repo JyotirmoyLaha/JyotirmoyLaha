@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/build-activity.mjs', 'tools/build-light.mjs']
+    paths: ['tools/build-activity.mjs', 'tools/build-light.mjs', 'tools/lib/**']
 
 permissions:
   contents: write
